@@ -784,6 +784,17 @@
       "uploaded": false,
       "change_pct": 4.867,
       "data_date": "2026-12-01"
+    },
+    {
+      "date": "2026-12-03",
+      "topic_id": "mkt_kospi",
+      "template": "line",
+      "insight_kind": "streak",
+      "title": "코스피 지수 6일 연속 상승, 올해 5번째",
+      "video_id": null,
+      "uploaded": false,
+      "change_pct": 3.167,
+      "data_date": "2026-12-03"
     }
   ],
   "weights": {}
