@@ -795,6 +795,17 @@
       "uploaded": false,
       "change_pct": 3.167,
       "data_date": "2026-12-03"
+    },
+    {
+      "date": "2026-12-05",
+      "topic_id": "mkt_gold",
+      "template": "counter",
+      "insight_kind": "milestone",
+      "title": "국제 금값, 15일 만의 3,700달러 돌파",
+      "video_id": null,
+      "uploaded": false,
+      "change_pct": 2.484,
+      "data_date": "2026-12-03"
     }
   ],
   "weights": {}
