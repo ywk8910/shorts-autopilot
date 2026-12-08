@@ -828,6 +828,17 @@
       "uploaded": false,
       "change_pct": -5.015,
       "data_date": "2026-12-04"
+    },
+    {
+      "date": "2026-12-09",
+      "topic_id": "fx_eurkrw",
+      "template": "line",
+      "insight_kind": "recovery_asymmetry",
+      "title": "원/유로 환율 21% 하락, 되돌리려면 26% 필요한 이유",
+      "video_id": null,
+      "uploaded": false,
+      "change_pct": 0.759,
+      "data_date": "2026-12-08"
     }
   ],
   "weights": {}
