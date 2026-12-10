@@ -839,6 +839,17 @@
       "uploaded": false,
       "change_pct": 0.759,
       "data_date": "2026-12-08"
+    },
+    {
+      "date": "2026-12-10",
+      "topic_id": "mkt_kosdaq",
+      "template": "counter",
+      "insight_kind": "milestone",
+      "title": "코스닥 지수, 5일 만의 720 돌파",
+      "video_id": null,
+      "uploaded": false,
+      "change_pct": 3.147,
+      "data_date": "2026-12-08"
     }
   ],
   "weights": {}
