@@ -850,6 +850,17 @@
       "uploaded": false,
       "change_pct": 3.147,
       "data_date": "2026-12-08"
+    },
+    {
+      "date": "2026-12-11",
+      "topic_id": "mkt_gold",
+      "template": "line",
+      "insight_kind": "rarity",
+      "title": "국제 금값 -3.3%, 1년 중 상위 7.2%",
+      "video_id": null,
+      "uploaded": false,
+      "change_pct": -3.341,
+      "data_date": "2026-12-10"
     }
   ],
   "weights": {}
