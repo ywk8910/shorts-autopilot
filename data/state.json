@@ -861,6 +861,17 @@
       "uploaded": false,
       "change_pct": -3.341,
       "data_date": "2026-12-10"
+    },
+    {
+      "date": "2026-12-12",
+      "topic_id": "mkt_wti",
+      "template": "counter",
+      "insight_kind": "life_translation",
+      "title": "국제 유가를 리터로 바꾸면 643원",
+      "video_id": null,
+      "uploaded": false,
+      "change_pct": -6.055,
+      "data_date": "2026-12-11"
     }
   ],
   "weights": {}
