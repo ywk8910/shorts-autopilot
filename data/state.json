@@ -883,6 +883,17 @@
       "uploaded": false,
       "change_pct": -5.359,
       "data_date": "2026-12-11"
+    },
+    {
+      "date": "2026-12-15",
+      "topic_id": "fx_usdkrw",
+      "template": "counter",
+      "insight_kind": "rarity",
+      "title": "원/달러 환율 +1.7%, 1년 중 상위 2.3%",
+      "video_id": null,
+      "uploaded": false,
+      "change_pct": 1.679,
+      "data_date": "2026-12-15"
     }
   ],
   "weights": {}
