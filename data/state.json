@@ -905,6 +905,17 @@
       "uploaded": false,
       "change_pct": 1.46,
       "data_date": "2026-12-15"
+    },
+    {
+      "date": "2026-12-17",
+      "topic_id": "mkt_gold",
+      "template": "counter",
+      "insight_kind": "recovery_asymmetry",
+      "title": "국제 금값 30% 하락, 되돌리려면 42% 필요한 이유",
+      "video_id": null,
+      "uploaded": false,
+      "change_pct": 1.315,
+      "data_date": "2026-12-15"
     }
   ],
   "weights": {}
