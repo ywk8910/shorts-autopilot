@@ -894,6 +894,17 @@
       "uploaded": false,
       "change_pct": 1.679,
       "data_date": "2026-12-15"
+    },
+    {
+      "date": "2026-12-16",
+      "topic_id": "fx_jpykrw",
+      "template": "line",
+      "insight_kind": "milestone",
+      "title": "원/100엔 환율, 4일 만의 820원 돌파",
+      "video_id": null,
+      "uploaded": false,
+      "change_pct": 1.46,
+      "data_date": "2026-12-15"
     }
   ],
   "weights": {}
