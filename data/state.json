@@ -916,6 +916,17 @@
       "uploaded": false,
       "change_pct": 1.315,
       "data_date": "2026-12-15"
+    },
+    {
+      "date": "2026-12-18",
+      "topic_id": "mkt_gold",
+      "template": "line",
+      "insight_kind": "milestone",
+      "title": "국제 금값, 2일 만의 3,700달러 이탈",
+      "video_id": null,
+      "uploaded": false,
+      "change_pct": -2.656,
+      "data_date": "2026-12-16"
     }
   ],
   "weights": {}
