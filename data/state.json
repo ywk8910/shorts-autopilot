@@ -960,6 +960,17 @@
       "uploaded": false,
       "change_pct": 0.658,
       "data_date": "2026-12-22"
+    },
+    {
+      "date": "2026-12-24",
+      "topic_id": "mkt_kospi",
+      "template": "line",
+      "insight_kind": "recovery_asymmetry",
+      "title": "코스피 지수 42% 하락, 되돌리려면 72% 필요한 이유",
+      "video_id": null,
+      "uploaded": false,
+      "change_pct": 2.715,
+      "data_date": "2026-12-21"
     }
   ],
   "weights": {}
