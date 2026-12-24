@@ -7,8 +7,9 @@
 나눠 "그 지표 기준으로 얼마나 드문 날인가"를 비교한다.
 """
 import json
+import os
 import statistics
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from .config import STATE_PATH
 
 RECENT_WINDOW = 7          # 최근 몇 편을 보고 편중을 판단할지
@@ -17,14 +18,29 @@ REPEAT_PENALTY = 0.5       # 최근 창에서 1회 등장할 때마다 점수를
 KST = timezone(timedelta(hours=9))
 
 
-def today_kst() -> str:
-    """하루의 경계는 KST 기준.
+# 하루의 경계(KST 시). 이 시각 이전에 시작한 실행은 전날 몫으로 친다.
+# 예약은 월~토 18:17 KST인데 GitHub 스케줄러가 2~22시간(중앙값 약 10시간, 11/27~12/23)
+# 늦게 띄운다. 자정 넘어 뜬 실행을 그날 날짜로 찍으니, 전날 몫이 다음 날짜를 차지해
+# 진짜 그날 실행이 하루 상한에 걸려 영상 없이 끝났다(12/19 토: 00:44에 금요일 몫이
+# 12/19로 기록 → 23:58 토요일 몫 "상한 도달, 종료"). 17시로 잡으면 18시대 정시 호출
+# (Apps Script)과 다음 날 오후까지 밀린 예약 실행이 모두 같은 날 몫으로 묶인다.
+DAY_ROLLOVER_HOUR_KST = 17
 
-    러너는 UTC로 돌고 GitHub 스케줄러는 cron 시각보다 2~4시간 늦게 뜬다.
-    그래서 date.today()(UTC)로 찍으면 어떤 실행은 23:4x Z, 다음 실행은 00:0x Z가 되어
-    같은 UTC 날짜에 두 번 기록되거나 하루가 통째로 비어 보인다(실측: 10/03이 2건).
+
+def today_kst(now: datetime | None = None) -> str:
+    """이 실행이 맡은 '예약일'(KST). 실행 시각이 아니라 어느 날의 몫인지로 센다.
+
+    - 17:00 KST 이후 시작 → 그날
+    - 17:00 KST 이전 시작 → 전날 (밤새·다음 날 오전으로 밀린 예약 실행)
+    SLOT_DATE 환경변수(YYYY-MM-DD)가 있으면 그 값을 쓴다(수동 재실행용).
     """
-    return datetime.now(KST).date().isoformat()
+    override = os.getenv("SLOT_DATE", "").strip()
+    if override:
+        return date.fromisoformat(override).isoformat()
+    now = (now or datetime.now(KST)).astimezone(KST)
+    if now.hour < DAY_ROLLOVER_HOUR_KST:
+        now -= timedelta(days=1)
+    return now.date().isoformat()
 
 
 def _produced(h: dict) -> bool:

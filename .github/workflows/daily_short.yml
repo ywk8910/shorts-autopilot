@@ -7,6 +7,13 @@ on:
     # 정각을 피한다 — 06:00(정각)에 걸어뒀을 땐 GitHub 대기열에 밀려 실제 시작이
     # 중앙값 10:38, 최대 14:07이었다(11/3~11/27, 25회).
     # 일요일은 새 데이터가 없어 돌지 않는다(토요일엔 금요일 밤 미국 마감분이 새로 들어온다).
+    #
+    # 이 cron은 이제 보조다. 11/27~12/23 실측으로 예약보다 2~22시간(중앙값 약 10시간)
+    # 늦게 떴고 하루(12/02)는 아예 뜨지 않았다. 정시 실행은 Google Apps Script가 매일
+    # 18시대(월~토)에 workflow_dispatch로 직접 부른다(scripts/apps_script_dispatch.gs).
+    # 둘 다 돌아도 같은 날 몫이면 하루 상한(max_uploads_per_day)에 걸려 한 편만 나온다.
+    # 날짜는 실행 시각이 아니라 예약일로 센다(17:00 KST 이전 시작 = 전날 몫,
+    # shorts/select_topic.py의 today_kst).
     - cron: "17 9 * * 1-6"
   workflow_dispatch:
     inputs:
@@ -16,6 +23,15 @@ on:
       force:
         description: "true면 하루 상한·게시 기준(z, 변동률, 연속)을 무시하고 강제 생성 — 테스트용"
         default: "false"
+      slot_date:
+        description: "비우면 자동(17:00 KST 이전 실행은 전날 몫). 특정 날짜 몫으로 다시 돌릴 때만 YYYY-MM-DD"
+        default: ""
+
+# 정시 호출(Apps Script)과 밀린 예약 실행이 겹쳐도 한 번에 하나씩만 돈다.
+# 뒤에 선 실행은 앞 실행이 커밋한 상태를 받아 하루 상한을 보고 바로 끝난다.
+concurrency:
+  group: daily-short
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -74,6 +90,7 @@ jobs:
           KAKAO_CLIENT_SECRET: ${{ secrets.KAKAO_CLIENT_SECRET }}
           DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
           FORCE: ${{ github.event.inputs.force || 'false' }}
+          SLOT_DATE: ${{ github.event.inputs.slot_date || '' }}
         run: |
           ARGS=""
           if [ "$DRY_RUN" = "true" ]; then ARGS="$ARGS --dry-run"; fi

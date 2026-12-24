@@ -30,7 +30,8 @@ python -m shorts.main --dry-run --silent-tts --force --template counter
 
 ## 3. 운영
 
-- 스케줄: `.github/workflows/daily_short.yml` (매일 06:00 KST). Actions 탭에서 `workflow_dispatch`로 수동 실행 가능(`dry_run=true`면 영상만 Artifacts에 올라옴).
+- 스케줄: 월~토 18시대 KST. 정시 호출은 Google Apps Script(`scripts/apps_script_dispatch.gs`)가 `workflow_dispatch`로 하고, `.github/workflows/daily_short.yml`의 cron(18:17 KST)은 보조다. GitHub cron은 실측 2~22시간 늦게 뜬다.
+- 날짜는 예약일 기준: 17:00 KST 이전에 시작한 실행은 전날 몫으로 센다. Actions 탭에서 수동 실행 가능(`dry_run=true`면 영상만 Artifacts, `slot_date`로 특정 날짜 몫 재실행).
 - Phase 1은 `config.yaml`의 `channel.privacy: private`로 두고 검수, Phase 2부터 `public`(지정 시각 예약 공개).
 - 상태(`data/state.json`)에 업로드 이력·주제별 가중치가 쌓이며, 봇이 저장소에 커밋합니다.
 
