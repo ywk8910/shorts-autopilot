@@ -1037,6 +1037,17 @@
       "uploaded": false,
       "change_pct": 3.267,
       "data_date": "2026-12-29"
+    },
+    {
+      "date": "2026-12-31",
+      "topic_id": "fx_eurkrw",
+      "template": "counter",
+      "insight_kind": "streak",
+      "title": "원/유로 환율 3일 연속 하락, 올해 28번째",
+      "video_id": null,
+      "uploaded": false,
+      "change_pct": -0.706,
+      "data_date": "2026-12-31"
     }
   ],
   "weights": {}
