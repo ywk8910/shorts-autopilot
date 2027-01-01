@@ -1048,6 +1048,17 @@
       "uploaded": false,
       "change_pct": -0.706,
       "data_date": "2026-12-31"
+    },
+    {
+      "date": "2027-01-01",
+      "topic_id": "mkt_wti",
+      "template": "line",
+      "insight_kind": "recovery_asymmetry",
+      "title": "WTI 유가 28% 하락, 되돌리려면 40% 필요한 이유",
+      "video_id": null,
+      "uploaded": false,
+      "change_pct": 5.906,
+      "data_date": "2026-12-31"
     }
   ],
   "weights": {}
